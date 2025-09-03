@@ -10,7 +10,7 @@ import SwiftUI
 
 struct ExecutionModeViewBridge: View {
     @ObservedObject var bridge = ExecutionModeBridge.shared
-    @ObservedObject var store = TaskStore() // You can switch to singleton if you want persistence
+    @ObservedObject var store = TaskStore.shared // You can switch to singleton if you want persistence
     
     var body: some View {
         ExecutionModeView(store: store)

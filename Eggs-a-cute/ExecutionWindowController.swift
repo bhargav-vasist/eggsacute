@@ -33,13 +33,15 @@ class ExecutionWindowController: NSWindowController, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
         window.level = .mainMenu
 
+        // Disable close/minimize/zoom buttons
+        disableCloseButton()
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
             if window.isKeyWindow {
                 self.enterFullscreenIfNeeded()
             }
         }
     }
-
     func windowDidBecomeKey(_ notification: Notification) {
         enterFullscreenIfNeeded()
     }
@@ -79,19 +81,27 @@ class ExecutionWindowController: NSWindowController, NSWindowDelegate {
             window.orderOut(nil)
             window.performClose(nil)
         }
-        if let mainWindow = NSApp.windows.first(where: { $0 != self.window }) {
-            mainWindow.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
-        }
+        bringMainWindowToFront()
     }
     
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         print("[DEBUG] windowShouldClose called")
-        return true // always allow window to be closed
+        return false // always allow window to be closed
     }
     
     static func destroySharedInstance() {
         shared.window?.close()
     }
+    
+    private func disableCloseButton() {
+        guard let window = self.window else { return }
+        window.standardWindowButton(.closeButton)?.isEnabled = false
+    }
 
+    private func bringMainWindowToFront() {
+        if let mainWindow = NSApp.windows.first(where: { $0 != self.window }) {
+            mainWindow.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
 }

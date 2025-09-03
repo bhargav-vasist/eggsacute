@@ -2,6 +2,7 @@ import Foundation
 import Combine
 
 class TaskStore: ObservableObject {
+    static let shared = TaskStore()
     @Published var tasks: [Task] = []
     
     private let fileURL: URL = {
