@@ -13,8 +13,7 @@ struct Eggs_a_cuteApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            TaskListView()
         }
     }
 }
