@@ -16,8 +16,7 @@ struct ExecutionModeView: View {
 
     func exitAndCloseWindow() {
         print("[DEBUG] Exit and close window called.")
-        ExecutionWindowController.shared.closeWindow()
-        ExecutionWindowController.destroySharedInstance()
+        ExecutionWindowController.shared.finishClosing()
     }
 
     var body: some View {

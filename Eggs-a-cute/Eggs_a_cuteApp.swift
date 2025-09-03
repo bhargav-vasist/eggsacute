@@ -12,10 +12,19 @@ struct Eggs_a_cuteApp: App {
     let persistenceController = PersistenceController.shared
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     var body: some Scene {
-        WindowGroup {
-            TaskListView()
+            WindowGroup {
+                TaskListView()
+                    .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                        if let execWindow = ExecutionWindowController.shared.window, execWindow.isVisible {
+                            execWindow.makeKeyAndOrderFront(nil)
+                            NSApp.activate(ignoringOtherApps: true)
+                            if !execWindow.styleMask.contains(.fullScreen) {
+                                execWindow.toggleFullScreen(nil)
+                            }
+                        }
+                    }
+            }
         }
-    }
 }
 
 class AppDelegate: NSObject, NSApplicationDelegate {

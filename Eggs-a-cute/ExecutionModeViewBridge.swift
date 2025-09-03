@@ -16,7 +16,7 @@ struct ExecutionModeViewBridge: View {
         ExecutionModeView(store: store)
             .onChange(of: bridge.isActive) { oldVal, newVal in
                 if !newVal {
-                    ExecutionWindowController.shared.closeWindow()
+                    ExecutionWindowController.shared.finishClosing()
                 }
             }
     }
